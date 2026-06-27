@@ -3,13 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <title>Forme Studio | Timeless Apparel</title>
-    <!-- Google Fonts & Smooth Scroll -->
+    <!-- Google Fonts & Font Awesome -->
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
         rel="stylesheet">
-    <!-- Font Awesome 6 (free icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -24,9 +23,10 @@
             color: #1e1b1a;
             scroll-behavior: smooth;
             line-height: 1.5;
+            overflow-x: hidden;
+            /* remove horizontal overflow */
         }
 
-        /* custom scroll */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -40,21 +40,21 @@
             border-radius: 6px;
         }
 
-        /* container */
         .container {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 0 32px;
+            padding: 0 24px;
         }
 
-        /* navigation */
+        /* ----- navbar & hamburger ----- */
         .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 24px 0;
+            padding: 20px 0;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 16px;
+            position: relative;
         }
 
         .logo {
@@ -67,23 +67,26 @@
             -webkit-background-clip: text;
             color: transparent;
             transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .logo i {
             color: #b48c5c;
+            font-size: 1.7rem;
             background: none;
             -webkit-background-clip: unset;
             background-clip: unset;
-            font-size: 1.7rem;
-            margin-right: 6px;
-            color: #9b7b5e;
         }
 
+        /* desktop nav links */
         .nav-links {
             display: flex;
-            gap: 2.4rem;
+            gap: 2rem;
             list-style: none;
             font-weight: 500;
+            align-items: center;
         }
 
         .nav-links a {
@@ -101,6 +104,7 @@
         .nav-icons {
             display: flex;
             gap: 1.2rem;
+            align-items: center;
         }
 
         .nav-icons i {
@@ -114,18 +118,144 @@
             color: #b48c5c;
         }
 
-        /* hero section */
+        /* hamburger button (hidden on desktop) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 6px 4px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2.5px;
+            background: #1e1b1a;
+            border-radius: 4px;
+            transition: 0.25s ease;
+            transform-origin: center;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* mobile nav overlay */
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 27, 26, 0.3);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+        }
+
+        .nav-overlay.open {
+            display: block;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 75%;
+            max-width: 340px;
+            height: 100vh;
+            background: #fcf8f3;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.08);
+            padding: 2rem 1.8rem;
+            transition: right 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 1000;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav .logo {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-nav ul a {
+            text-decoration: none;
+            color: #1e1b1a;
+            font-size: 1.2rem;
+            font-weight: 500;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee5dc;
+            transition: color 0.2s;
+        }
+
+        .mobile-nav ul a:hover {
+            color: #b48c5c;
+        }
+
+        .mobile-nav .nav-icons {
+            margin-top: 16px;
+            gap: 1.8rem;
+            font-size: 1.3rem;
+            justify-content: flex-start;
+        }
+
+        .mobile-nav .nav-icons i {
+            font-size: 1.5rem;
+        }
+
+        /* hide desktop nav on mobile */
+        @media (max-width: 860px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .navbar {
+                flex-wrap: nowrap;
+            }
+
+            .nav-icons {
+                gap: 1rem;
+            }
+        }
+
+        /* hero & layout */
         .hero {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 48px;
+            gap: 40px;
             align-items: center;
-            margin: 32px 0 64px 0;
+            margin: 28px 0 56px 0;
         }
 
         .hero-content h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             font-weight: 600;
             line-height: 1.2;
             letter-spacing: -0.02em;
@@ -160,10 +290,10 @@
             font-weight: 500;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.25s ease;
             border-radius: 40px;
             font-family: inherit;
             letter-spacing: 0.3px;
+            transition: all 0.25s ease;
         }
 
         .btn-primary:hover {
@@ -179,9 +309,9 @@
             font-weight: 500;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.25s;
             border-radius: 40px;
             font-family: inherit;
+            transition: all 0.25s;
         }
 
         .btn-outline:hover {
@@ -199,29 +329,25 @@
             box-shadow: 0 25px 40px -20px rgba(0, 0, 0, 0.1);
         }
 
-        .hero-image img {
-            max-width: 100%;
-            border-radius: 32px;
-            display: block;
-            margin: 0 auto;
-            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.05));
-        }
-
-        /* placeholder using font awesome & div styling */
         .img-placeholder {
-            font-size: 12rem;
+            font-size: 10rem;
             color: #b79a7a;
             background: #fff4eb;
             border-radius: 32px;
-            padding: 40px 20px;
+            padding: 30px 16px;
         }
 
-        /* featured section */
+        .img-placeholder i,
+        .img-placeholder span {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
         .section-title {
             text-align: center;
             font-family: 'Playfair Display', serif;
             font-size: 2.2rem;
-            margin: 80px 0 40px 0;
+            margin: 70px 0 36px 0;
             font-weight: 500;
             letter-spacing: -0.3px;
             position: relative;
@@ -239,9 +365,9 @@
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 40px;
-            margin: 40px 0 60px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 36px;
+            margin: 32px 0 48px;
         }
 
         .product-card {
@@ -261,23 +387,23 @@
 
         .product-img {
             background: #fdf5ed;
-            padding: 32px 16px;
-            font-size: 4rem;
+            padding: 28px 12px;
+            font-size: 3.8rem;
             color: #9b7b5e;
             border-bottom: 1px solid #f3e8de;
         }
 
         .product-card h3 {
-            font-size: 1.25rem;
-            margin: 16px 0 6px;
+            font-size: 1.2rem;
+            margin: 16px 0 4px;
             font-weight: 600;
         }
 
         .product-card .price {
             font-weight: 500;
             color: #b48c5c;
-            font-size: 1.1rem;
-            margin-bottom: 16px;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
         }
 
         .shop-link {
@@ -295,28 +421,27 @@
             border-bottom-color: #b48c5c;
         }
 
-        /* studio ethos */
         .ethos-section {
             background: #fbf6ef;
             border-radius: 48px;
-            padding: 64px 40px;
-            margin: 80px 0;
+            padding: 56px 32px;
+            margin: 60px 0;
             display: flex;
             flex-wrap: wrap;
-            gap: 48px;
+            gap: 40px;
             justify-content: space-between;
             align-items: center;
         }
 
         .ethos-text {
             flex: 1;
-            min-width: 240px;
+            min-width: 220px;
         }
 
         .ethos-text h2 {
             font-family: 'Playfair Display', serif;
             font-size: 2rem;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .ethos-text p {
@@ -327,8 +452,9 @@
 
         .ethos-stats {
             display: flex;
-            gap: 32px;
-            margin-top: 24px;
+            gap: 28px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
         .stat span {
@@ -338,35 +464,34 @@
         }
 
         .ethos-icon {
-            flex: 0.8;
+            flex: 0.7;
             text-align: center;
-            font-size: 7rem;
+            font-size: 6rem;
             color: #cab49b;
             background: white;
             border-radius: 36px;
-            padding: 40px 20px;
+            padding: 30px 16px;
         }
 
-        /* newsletter */
         .newsletter {
             background: #1e1b1a;
             color: white;
             border-radius: 40px;
-            padding: 56px 48px;
+            padding: 48px 32px;
             text-align: center;
-            margin: 40px 0 80px;
+            margin: 40px 0 72px;
         }
 
         .newsletter h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.9rem;
+            font-size: 1.8rem;
             font-weight: 500;
             margin-bottom: 12px;
         }
 
         .newsletter p {
             opacity: 0.8;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .news-form {
@@ -388,6 +513,7 @@
             color: white;
             outline: none;
             font-size: 0.9rem;
+            min-width: 180px;
         }
 
         .news-form input::placeholder {
@@ -404,6 +530,7 @@
             cursor: pointer;
             transition: 0.2s;
             color: #1e1b1a;
+            white-space: nowrap;
         }
 
         .news-form button:hover {
@@ -411,24 +538,23 @@
             transform: scale(1.02);
         }
 
-        /* footer */
         footer {
             border-top: 1px solid #e9dfd5;
-            padding: 48px 0 32px;
-            margin-top: 32px;
+            padding: 44px 0 28px;
+            margin-top: 12px;
         }
 
         .footer-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            gap: 40px;
+            gap: 32px;
         }
 
         .footer-col p {
             color: #5a4e45;
             margin: 12px 0;
-            max-width: 260px;
+            max-width: 240px;
         }
 
         .footer-col h4 {
@@ -469,13 +595,14 @@
 
         .copyright {
             text-align: center;
-            margin-top: 48px;
+            margin-top: 40px;
             padding-top: 20px;
             font-size: 0.8rem;
             color: #93897f;
             border-top: 1px solid #eee5dc;
         }
 
+        /* responsive */
         @media (max-width: 860px) {
             .hero {
                 grid-template-columns: 1fr;
@@ -490,12 +617,8 @@
                 justify-content: center;
             }
 
-            .navbar {
-                flex-direction: column;
-            }
-
-            .container {
-                padding: 0 24px;
+            .hero-content h1 {
+                font-size: 2.8rem;
             }
 
             .ethos-section {
@@ -506,33 +629,70 @@
             .ethos-stats {
                 justify-content: center;
             }
+
+            .container {
+                padding: 0 20px;
+            }
         }
 
         @media (max-width: 560px) {
-            .nav-links {
-                gap: 1.2rem;
+            .hero-content h1 {
+                font-size: 2.2rem;
             }
 
-            .hero-content h1 {
-                font-size: 2.4rem;
+            .img-placeholder {
+                font-size: 6rem;
+                padding: 20px 10px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 18px;
+            }
+
+            .newsletter {
+                padding: 32px 20px;
+            }
+
+            .news-form input {
+                min-width: 140px;
             }
         }
 
-        /* icon dress placeholder / real image? we use SVG/emoji but to be gorgeous we can embed data:image but keeping light: */
-        .dress-icon-symbol {
-            display: inline-block;
+        @media (max-width: 420px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
+    <!-- overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- mobile nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="logo"><i class="fas fa-tshirt"></i> Forme Studio</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Collection</a></li>
+            <li><a href="#">Studio</a></li>
+            <li><a href="#">Journal</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <i class="far fa-heart"></i>
+            <i class="fas fa-shopping-bag"></i>
+            <i class="far fa-user"></i>
+        </div>
+    </div>
 
     <header>
         <div class="container">
             <nav class="navbar">
-                <div class="logo">
-                    <i class="fas fa-tshirt"></i> Forme Studio
-                </div>
+                <div class="logo"><i class="fas fa-tshirt"></i> Forme Studio</div>
+                <!-- desktop nav -->
                 <ul class="nav-links">
                     <li><a href="#">Home</a></li>
                     <li><a href="#">Collection</a></li>
@@ -540,10 +700,15 @@
                     <li><a href="#">Journal</a></li>
                     <li><a href="#">Contact</a></li>
                 </ul>
-                <div class="nav-icons">
-                    <i class="far fa-heart"></i>
-                    <i class="fas fa-shopping-bag"></i>
-                    <i class="far fa-user"></i>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="nav-icons">
+                        <i class="far fa-heart"></i>
+                        <i class="fas fa-shopping-bag"></i>
+                        <i class="far fa-user"></i>
+                    </div>
+                    <button class="hamburger" id="hamburgerBtn" aria-label="menu">
+                        <span></span><span></span><span></span>
+                    </button>
                 </div>
             </nav>
         </div>
@@ -551,7 +716,6 @@
 
     <main>
         <div class="container">
-            <!-- Hero Section -->
             <section class="hero">
                 <div class="hero-content">
                     <h1>Sculptural elegance <span class="highlight">for the modern self</span></h1>
@@ -564,46 +728,39 @@
                     </div>
                 </div>
                 <div class="hero-image">
-                    <!-- stylish dress graphic: using font awesome layered & emoji or svg to represent apparel, but elegant -->
                     <div class="img-placeholder">
-                        <i class="fas fa-dress"></i> <span style="font-size: 5rem;">👗</span>
-                        <div style="margin-top: 12px; font-size: 0.9rem; color: #aa8b6e;">Silk Sculpture Dress — SS25
+                        <i class="fas fa-dress"></i> <span style="font-size: 4rem;">👗</span>
+                        <div style="margin-top: 10px; font-size: 0.85rem; color: #aa8b6e;">Silk Sculpture Dress — SS25
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Featured Apparel Grid -->
             <div class="section-title">Signature Silhouettes</div>
             <div class="product-grid">
                 <div class="product-card">
                     <div class="product-img"><i class="fas fa-vest"></i> 👘</div>
                     <h3>Linen Column Dress</h3>
-                    <div class="price">$345</div>
-                    <a href="#" class="shop-link">Discover →</a>
+                    <div class="price">$345</div><a href="#" class="shop-link">Discover →</a>
                 </div>
                 <div class="product-card">
                     <div class="product-img"><i class="fas fa-tshirt"></i> ✦</div>
                     <h3>Asymmetric Top</h3>
-                    <div class="price">$189</div>
-                    <a href="#" class="shop-link">Discover →</a>
+                    <div class="price">$189</div><a href="#" class="shop-link">Discover →</a>
                 </div>
                 <div class="product-card">
                     <div class="product-img"><i class="fas fa-user-tie"></i> 🧥</div>
                     <h3>Wool Cocoon Coat</h3>
-                    <div class="price">$590</div>
-                    <a href="#" class="shop-link">Discover →</a>
+                    <div class="price">$590</div><a href="#" class="shop-link">Discover →</a>
                 </div>
                 <div class="product-card">
                     <div class="product-img"><i class="fas fa-shoe-prints"></i> 👜</div>
                     <h3>Pleated Trousers</h3>
-                    <div class="price">$275</div>
-                    <a href="#" class="shop-link">Discover →</a>
+                    <div class="price">$275</div><a href="#" class="shop-link">Discover →</a>
                 </div>
             </div>
         </div>
 
-        <!-- Studio Ethos Section (Full width background with container) -->
         <div class="container">
             <div class="ethos-section">
                 <div class="ethos-text">
@@ -616,38 +773,32 @@
                         <div class="stat"><span>0</span><br>Overproduction</div>
                     </div>
                 </div>
-                <div class="ethos-icon">
-                    <i class="fas fa-hands-sparkles"></i> <span style="font-size: 3rem;">🪡</span>
+                <div class="ethos-icon"><i class="fas fa-hands-sparkles"></i> <span style="font-size: 3rem;">🪡</span>
                 </div>
             </div>
         </div>
 
-        <!-- Curated Look editorial -->
         <div class="container">
             <div class="section-title">Latest from the Studio</div>
             <div class="product-grid" style="margin-bottom: 20px;">
                 <div class="product-card">
                     <div class="product-img"><i class="fas fa-camera"></i> 🌿</div>
                     <h3>Resort '25 Lookbook</h3>
-                    <div class="price">Editorial</div>
-                    <a href="#" class="shop-link">View story →</a>
+                    <div class="price">Editorial</div><a href="#" class="shop-link">View story →</a>
                 </div>
                 <div class="product-card">
                     <div class="product-img"><i class="fas fa-palette"></i> 🧵</div>
                     <h3>Natural Dye Workshop</h3>
-                    <div class="price">Event / March</div>
-                    <a href="#" class="shop-link">Reserve →</a>
+                    <div class="price">Event / March</div><a href="#" class="shop-link">Reserve →</a>
                 </div>
                 <div class="product-card">
                     <div class="product-img"><i class="fas fa-people-arrows"></i> ✨</div>
                     <h3>Bespoke Tailoring</h3>
-                    <div class="price">By appointment</div>
-                    <a href="#" class="shop-link">Inquire →</a>
+                    <div class="price">By appointment</div><a href="#" class="shop-link">Inquire →</a>
                 </div>
             </div>
         </div>
 
-        <!-- Newsletter -->
         <div class="container">
             <div class="newsletter">
                 <h3>Become a forme insider</h3>
@@ -666,14 +817,11 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="logo"
-                        style="font-size: 1.5rem; background: none; -webkit-background-clip: unset; color:#2c241e;"><i
+                        style="font-size:1.5rem; background:none; -webkit-background-clip:unset; color:#2c241e;"><i
                             class="fas fa-tshirt"></i> Forme Studio</div>
                     <p>Apparel that moves with you — timeless, intentional, sculptural.</p>
-                    <div class="social-icons">
-                        <i class="fab fa-instagram"></i>
-                        <i class="fab fa-pinterest"></i>
-                        <i class="fab fa-twitter"></i>
-                    </div>
+                    <div class="social-icons"><i class="fab fa-instagram"></i><i class="fab fa-pinterest"></i><i
+                            class="fab fa-twitter"></i></div>
                 </div>
                 <div class="footer-col">
                     <h4>Explore</h4>
@@ -702,22 +850,63 @@
                     </ul>
                 </div>
             </div>
-            <div class="copyright">
-                © 2025 Forme Studio — All rights reserved. Designed with intention.
-            </div>
+            <div class="copyright">© 2025 Forme Studio — All rights reserved. Designed with intention.</div>
         </div>
     </footer>
 
-    <!-- small interactive subscribe message -->
     <script>
         (function () {
-            const subscribeButton = document.getElementById('subscribeBtn');
+            const hamburger = document.getElementById('hamburgerBtn');
+            const mobileNav = document.getElementById('mobileNav');
+            const overlay = document.getElementById('navOverlay');
+
+            function toggleMenu() {
+                hamburger.classList.toggle('active');
+                mobileNav.classList.toggle('open');
+                overlay.classList.toggle('open');
+                document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+            }
+
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+
+            // close on link click (mobile)
+            document.querySelectorAll('.mobile-nav ul a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (mobileNav.classList.contains('open')) toggleMenu();
+                    alert(`✨ ${link.innerText} — immersive lookbook & collection previews available soon.`);
+                });
+            });
+
+            // close on icon click in mobile nav (optional)
+            document.querySelectorAll('.mobile-nav .nav-icons i').forEach(icon => {
+                icon.addEventListener('click', () => {
+                    if (mobileNav.classList.contains('open')) toggleMenu();
+                    if (icon.classList.contains('fa-heart')) alert('❤️ Save your favourites — sign in to create a wishlist.');
+                    else if (icon.classList.contains('fa-shopping-bag')) alert('🛍️ Your bag is currently empty. Explore our new collection!');
+                    else if (icon.classList.contains('fa-user')) alert('👤 Account portal — new sign-ups get 10% off first order.');
+                });
+            });
+
+            // desktop nav icons
+            document.querySelectorAll('.navbar .nav-icons i').forEach(icon => {
+                icon.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (icon.classList.contains('fa-heart')) alert('❤️ Save your favourites — sign in to create a wishlist.');
+                    else if (icon.classList.contains('fa-shopping-bag')) alert('🛍️ Your bag is currently empty. Explore our new collection!');
+                    else if (icon.classList.contains('fa-user')) alert('👤 Account portal — new sign-ups get 10% off first order.');
+                });
+            });
+
+            // newsletter
+            const subscribeBtn = document.getElementById('subscribeBtn');
             const emailInput = document.getElementById('newsEmail');
-            if (subscribeButton) {
-                subscribeButton.addEventListener('click', function (e) {
+            if (subscribeBtn) {
+                subscribeBtn.addEventListener('click', (e) => {
                     e.preventDefault();
                     const email = emailInput.value.trim();
-                    if (email === '' || !email.includes('@') || !email.includes('.')) {
+                    if (!email || !email.includes('@') || !email.includes('.')) {
                         alert('Please enter a valid email address to join the Forme community ✨');
                     } else {
                         alert(`Thank you, ${email}! You're now part of Forme Studio — we’ll send only the beautiful things.`);
@@ -726,50 +915,22 @@
                 });
             }
 
-            // small interactive hover on product links to simulate a delightful effect
-            const shopLinks = document.querySelectorAll('.shop-link');
-            shopLinks.forEach(link => {
+            // product cards & buttons
+            document.querySelectorAll('.shop-link').forEach(link => {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
-                    // gentle "coming soon" but with elegance
-                    const cardTitle = link.closest('.product-card')?.querySelector('h3')?.innerText || 'this piece';
-                    alert(`✨ "${cardTitle}" — join the waitlist or visit our studio soon. Full collection launches in March.`);
+                    const title = link.closest('.product-card')?.querySelector('h3')?.innerText || 'this piece';
+                    alert(`✨ "${title}" — join the waitlist or visit our studio soon. Full collection launches in March.`);
                 });
             });
-
-            // header nav / icons placeholder simplicity (no alert overload, but stylish feedback)
-            const navIcons = document.querySelectorAll('.nav-icons i');
-            navIcons.forEach(icon => {
-                icon.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    if (icon.classList.contains('fa-heart')) alert('❤️ Save your favourites — sign in to create a wishlist.');
-                    else if (icon.classList.contains('fa-shopping-bag')) alert('🛍️ Your bag is currently empty. Explore our new collection!');
-                    else if (icon.classList.contains('fa-user')) alert('👤 Account portal — new sign-ups get 10% off first order.');
-                    else alert('Forme Studio — coming soon.');
-                });
-            });
-
-            const navLinks = document.querySelectorAll('.nav-links a');
-            navLinks.forEach(link => {
+            document.querySelector('.btn-primary')?.addEventListener('click', () => alert('Discover the SS25 runway edit. Explore signature drapes and organic textures.'));
+            document.querySelector('.btn-outline')?.addEventListener('click', () => alert('Studio Lookbook — view the full editorial campaign and behind the scenes.'));
+            document.querySelectorAll('.nav-links a').forEach(link => {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
-                    const sectionName = link.innerText;
-                    alert(`✨ ${sectionName} — immersive lookbook & collection previews available soon. Stay tuned.`);
+                    alert(`✨ ${link.innerText} — immersive lookbook & collection previews available soon.`);
                 });
             });
-
-            const primaryBtn = document.querySelector('.btn-primary');
-            if (primaryBtn) {
-                primaryBtn.addEventListener('click', () => {
-                    alert('Discover the SS25 runway edit. Explore signature drapes and organic textures.');
-                });
-            }
-            const outlineBtn = document.querySelector('.btn-outline');
-            if (outlineBtn) {
-                outlineBtn.addEventListener('click', () => {
-                    alert('Studio Lookbook — view the full editorial campaign and behind the scenes.');
-                });
-            }
         })();
     </script>
 </body>
